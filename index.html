@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ST LEGEND CLUB</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #0a0e27;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      width: 100%;
+      padding-bottom: 80px;
+      flex: 1;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .balance {
+      text-align: right;
+    }
+
+    .balance-amount {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .content {
+      padding: 15px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .home-wingo {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .home-wingo:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .home-wingo-icon {
+      font-size: 48px;
+      color: #ffd700;
+      margin-bottom: 15px;
+    }
+
+    .home-wingo-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    .home-wingo-subtitle {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #16213e;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: #aaa;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .nav-item.active {
+      color: #ffd700;
+    }
+
+    .nav-item i {
+      font-size: 20px;
+    }
+
+    .nav-item span {
+      font-size: 12px;
+    }
+
+    .login-container,
+    .register-container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #aaa;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .form-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 5px;
+      color: #0a0e27;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .form-btn:hover {
+      background-color: #ffed4e;
+    }
+
+    .form-switch {
+      text-align: center;
+      margin-top: 15px;
+      color: #aaa;
+    }
+
+    .form-switch a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    .game-container {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .game-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .timer {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff5252;
+    }
+
+    .period-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .period-btn {
+      flex: 1;
+      padding: 10px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .period-btn.active {
+      background-color: #ffd700;
+      color: #0a0e27;
+    }
+
+    .color-selection {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .color-btn {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .color-btn.green {
+      background-color: #4caf50;
+    }
+
+    .color-btn.violet {
+      background-color: #9c27b0;
+    }
+
+    .color-btn.red {
+      background-color: #f44336;
+    }
+
+    .color-btn.selected {
+      box-shadow: 0 0 10px 2px rgba(255, 215, 0, 0.7);
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .number-btn {
+      aspect-ratio: 1;
+      border: none;
+      border-radius: 50%;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .number-btn.green {
+      background-color: #4caf50;
+    }
+
+    .number-btn.violet {
+      background-color: #9c27b0;
+    }
+
+    .number-btn.red {
+      background-color: #f44336;
+    }
+
+    .number-btn.selected {
+      box-shadow: 0 0 10px 2px rgba(255, 215, 0, 0.7);
+    }
+
+    .size-selection {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .size-btn {
+      flex: 1;
+      padding: 10px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .size-btn.selected {
+      background-color: #ffd700;
+      color: #0a0e27;
+    }
+
+    .bet-amount {
+      display: flex;
+      gap: 10px;
+    }
+
+    .bet-input {
+      flex: 1;
+      padding: 10px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .bet-btn {
+      padding: 10px 20px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 5px;
+      color: #0a0e27;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .history-container {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .history-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #ffd700;
+    }
+
+    .history-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .history-tab {
+      flex: 1;
+      padding: 10px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .history-tab.active {
+      background-color: #ffd700;
+      color: #0a0e27;
+    }
+
+    .history-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .history-record {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background-color: #1e3c72;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .record-period {
+      font-weight: bold;
+    }
+
+    .record-result {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .record-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .record-number.green {
+      background-color: #4caf50;
+    }
+
+    .record-number.violet {
+      background-color: #9c27b0;
+    }
+
+    .record-number.red {
+      background-color: #f44336;
+    }
+
+    .record-size {
+      font-weight: bold;
+    }
+
+    .record-size.big {
+      color: #4caf50;
+    }
+
+    .record-size.small {
+      color: #f44336;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .modal-close {
+      font-size: 24px;
+      color: #aaa;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      z-index: 1001;
+    }
+
+    .wallet-container {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .wallet-balance {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .balance-label {
+      font-size: 16px;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .balance-amount {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .wallet-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .wallet-action-btn {
+      flex: 1;
+      padding: 12px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .wallet-action-btn:hover {
+      background-color: #2a5298;
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .payment-method {
+      flex: 1;
+      padding: 15px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .payment-method.active {
+      background-color: #ffd700;
+      color: #0a0e27;
+    }
+
+    .payment-method i {
+      font-size: 24px;
+    }
+
+    .transaction-info {
+      background-color: #1e3c72;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    .transaction-info p {
+      margin-bottom: 10px;
+    }
+
+    .transaction-info span {
+      color: #ffd700;
+    }
+
+    .account-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .account-card {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .account-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .account-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: #1e3c72;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .account-details {
+      flex: 1;
+    }
+
+    .account-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .account-subtitle {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .invite-container {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .invite-code {
+      background-color: #1e3c72;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    .invite-code-text {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffd700;
+      letter-spacing: 2px;
+    }
+
+    .invite-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .invite-stat {
+      text-align: center;
+    }
+
+    .invite-stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .invite-stat-label {
+      color: #aaa;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .invite-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .invite-btn {
+      flex: 1;
+      padding: 12px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 5px;
+      color: #0a0e27;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .invite-btn:hover {
+      background-color: #ffed4e;
+    }
+
+    .invite-link {
+      background-color: #1e3c72;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+      word-break: break-all;
+      font-size: 14px;
+    }
+
+    .promotion-container {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .promotion-item {
+      margin-bottom: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .promotion-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .promotion-details {
+      padding: 15px;
+      background-color: #1e3c72;
+    }
+
+    .promotion-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #ffd700;
+    }
+
+    .promotion-description {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .promotion-btn {
+      padding: 8px 15px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 5px;
+      color: #0a0e27;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .promotion-btn:hover {
+      background-color: #ffed4e;
+    }
+
+    .activity-container {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px;
+      background-color: #1e3c72;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #0a0e27;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #ffd700;
+    }
+
+    .activity-details {
+      flex: 1;
+    }
+
+    .activity-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .activity-message {
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .activity-time {
+      font-size: 12px;
+      color: #888;
+      margin-top: 5px;
+    }
+
+    .withdraw-container {
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .account-list {
+      margin-bottom: 15px;
+    }
+
+    .account-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background-color: #1e3c72;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .account-info {
+      flex: 1;
+    }
+
+    .account-type {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .account-number {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .account-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .account-action-btn {
+      padding: 5px 10px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 5px;
+      color: #0a0e27;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 12px;
+    }
+
+    .add-account-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .add-account-btn:hover {
+      background-color: #2a5298;
+    }
+
+    .withdraw-form {
+      margin-top: 20px;
+    }
+
+    .withdraw-amount {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .amount-input {
+      flex: 1;
+      padding: 10px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .amount-btn {
+      padding: 10px 15px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 5px;
+      color: #0a0e27;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .amount-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .amount-option {
+      padding: 8px 15px;
+      background-color: #1e3c72;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .amount-option.selected {
+      background-color: #ffd700;
+      color: #0a0e27;
+    }
+
+    .withdraw-submit {
+      width: 100%;
+      padding: 12px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 5px;
+      color: #0a0e27;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .withdraw-submit:hover {
+      background-color: #ffed4e;
+    }
+
+    .game-lobby {
+      background: linear-gradient(135deg, #16213e, #0f3460);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .lobby-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffd700;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .game-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .game-option {
+      background-color: #1e3c72;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .game-option:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .game-option-icon {
+      font-size: 36px;
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    .game-option-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .game-option-subtitle {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 0;
+      }
+
+      .header {
+        padding: 10px;
+      }
+
+      .content {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="container">
+      <div class="login-container">
+        <div class="logo" style="text-align: center; margin-bottom: 30px;">
+          <h1>ST LEGEND CLUB</h1>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter your username">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password">
+        </div>
+
+        <button class="form-btn" onclick="login()">Login</button>
+
+        <div class="form-switch">
+          Don't have an account? <a href="#" onclick="showRegister()">Register</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div id="registerScreen" class="container hidden">
+      <div class="register-container">
+        <div class="logo" style="text-align: center; margin-bottom: 30px;">
+          <h1>ST LEGEND CLUB</h1>
+        </div>
+
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="Choose a username">
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Choose a password">
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm your password">
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="text" id="phoneNumber" placeholder="Enter your phone number">
+        </div>
+
+        <div class="form-group">
+          <label for="inviteCode">Invite Code (Optional)</label>
+          <input type="text" id="inviteCode" placeholder="Enter invite code">
+        </div>
+
+        <button class="form-btn" onclick="register()">Register</button>
+
+        <div class="form-switch">
+          Already have an account? <a href="#" onclick="showLogin()">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="mainScreen" class="container hidden">
+      <div class="header">
+        <div class="logo">ST LEGEND CLUB</div>
+        <div class="balance">
+          <div>Balance</div>
+          <div class="balance-amount" id="headerBalance">BDT 0.00</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- Home Section - WITH WIN GO CARD -->
+        <div id="homeSection" class="section active">
+          <div class="home-wingo" onclick="showGameLobby()">
+            <div class="home-wingo-icon">
+              <i class="fas fa-gamepad"></i>
+            </div>
+            <div class="home-wingo-title">Win Go</div>
+            <div class="home-wingo-subtitle">Play and Win Big!</div>
+          </div>
+        </div>
+
+        <!-- Activity Section -->
+        <div id="activitySection" class="section">
+          <div class="activity-container">
+            <h2 class="history-title">Recent Activities</h2>
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-gamepad"></i>
+              </div>
+              <div class="activity-details">
+                <div class="activity-title">Game Played</div>
+                <div class="activity-message">You played Win Go 30 seconds</div>
+                <div class="activity-time">2 minutes ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-plus-circle"></i>
+              </div>
+              <div class="activity-details">
+                <div class="activity-title">Deposit Request</div>
+                <div class="activity-message">Deposit request of BDT 500 submitted</div>
+                <div class="activity-time">1 hour ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <div class="activity-details">
+                <div class="activity-title">New Referral</div>
+                <div class="activity-message">Your friend joined using your invite code</div>
+                <div class="activity-time">3 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-gift"></i>
+              </div>
+              <div class="activity-details">
+                <div class="activity-title">Bonus Received</div>
+                <div class="activity-message">Daily bonus of BDT 10 credited</div>
+                <div class="activity-time">5 hours ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promotion Section -->
+        <div id="promotionSection" class="section">
+          <div class="promotion-container">
+            <h2 class="history-title">Promotions</h2>
+            <div class="promotion-item">
+              <img src="https://picsum.photos/seed/promo1/400/200.jpg" alt="Promotion" class="promotion-image">
+              <div class="promotion-details">
+                <div class="promotion-title">Welcome Bonus</div>
+                <div class="promotion-description">Get 100% bonus on your first deposit up to BDT 5000</div>
+                <button class="promotion-btn">Claim Now</button>
+              </div>
+            </div>
+            <div class="promotion-item">
+              <img src="https://picsum.photos/seed/promo2/400/200.jpg" alt="Promotion" class="promotion-image">
+              <div class="promotion-details">
+                <div class="promotion-title">Daily Check-in</div>
+                <div class="promotion-description">Check in daily to claim rewards</div>
+                <button class="promotion-btn">Check In</button>
+              </div>
+            </div>
+            <div class="promotion-item">
+              <img src="https://picsum.photos/seed/promo3/400/200.jpg" alt="Promotion" class="promotion-image">
+              <div class="promotion-details">
+                <div class="promotion-title">VIP Special</div>
+                <div class="promotion-description">Exclusive bonuses for VIP members</div>
+                <button class="promotion-btn">Learn More</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profileSection" class="section">
+          <div class="account-container">
+            <div style="text-align: center; margin-bottom: 20px;">
+              <div style="width: 80px; height: 80px; border-radius: 50%; background-color: #ffd700; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 36px; color: #0a0e27;">
+                <span id="profileAvatar">S</span>
+              </div>
+              <h3 id="profileUsername">Username</h3>
+              <p style="color: #aaa;">UID: <span id="profileUid">1</span></p>
+            </div>
+
+            <div class="account-card" onclick="showWallet()">
+              <div class="account-icon">
+                <i class="fas fa-wallet"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">Wallet</div>
+                <div class="account-subtitle">Balance: BDT 0.00</div>
+              </div>
+            </div>
+
+            <div class="account-card" onclick="showInvite()">
+              <div class="account-icon">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">Invite Friends</div>
+                <div class="account-subtitle">Earn BDT 50 per referral</div>
+              </div>
+            </div>
+
+            <div class="account-card" onclick="showVIP()">
+              <div class="account-icon">
+                <i class="fas fa-crown"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">VIP</div>
+                <div class="account-subtitle">VIP Level: Bronze</div>
+              </div>
+            </div>
+
+            <div class="account-card" onclick="showGifts()">
+              <div class="account-icon">
+                <i class="fas fa-gift"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">Gifts</div>
+                <div class="account-subtitle">Check your gifts</div>
+              </div>
+            </div>
+
+            <div class="account-card" onclick="showGameStatistics()">
+              <div class="account-icon">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">Game Statistics</div>
+                <div class="account-subtitle">View your game statistics</div>
+              </div>
+            </div>
+
+            <div class="account-card" onclick="showNotifications()">
+              <div class="account-icon">
+                <i class="fas fa-bell"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">Notifications</div>
+                <div class="account-subtitle">You have 7 unread notifications</div>
+              </div>
+            </div>
+
+            <div class="account-card" onclick="showLanguage()">
+              <div class="account-icon">
+                <i class="fas fa-language"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">Language</div>
+                <div class="account-subtitle">English</div>
+              </div>
+            </div>
+
+            <div class="account-card" onclick="showCustomerService()">
+              <div class="account-icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <div class="account-details">
+                <div class="account-title">Customer Service</div>
+                <div class="account-subtitle">Contact our support team</div>
+              </div>
+            </div>
+
+            <button class="form-btn" style="margin-top: 20px; background-color: #f44336;" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div id="bottomNav" class="bottom-nav hidden">
+      <div class="nav-item active" onclick="switchBottomNav('home')">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </div>
+      <div class="nav-item" onclick="switchBottomNav('activity')">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Activity</span>
+      </div>
+      <div class="nav-item" onclick="switchBottomNav('promotion')">
+        <i class="fas fa-gift"></i>
+        <span>Promotion</span>
+      </div>
+      <div class="nav-item" onclick="switchBottomNav('profile')">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="gameLobbyModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">Game Lobby</div>
+          <div class="modal-close" onclick="closeModal('gameLobbyModal')">&times;</div>
+        </div>
+        <div class="modal-body">
+          <div class="game-lobby">
+            <div class="game-options">
+              <div class="game-option" onclick="showGame('30sec')">
+                <div class="game-option-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="game-option-title">30 Seconds</div>
+                <div class="game-option-subtitle">Quick game</div>
+              </div>
+              <div class="game-option" onclick="showGame('1min')">
+                <div class="game-option-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="game-option-title">1 Minute</div>
+                <div class="game-option-subtitle">Standard game</div>
+              </div>
+              <div class="game-option" onclick="showGame('3min')">
+                <div class="game-option-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="game-option-title">3 Minutes</div>
+                <div class="game-option-subtitle">Extended game</div>
+              </div>
+              <div class="game-option" onclick="showGame('5min')">
+                <div class="game-option-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="game-option-title">5 Minutes</div>
+                <div class="game-option-subtitle">Long game</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">Win Go</div>
+          <div class="modal-close" onclick="closeModal('gameModal')">&times;</div>
+        </div>
+        <div class="modal-body">
+          <div class="game-container">
+            <div class="game-header">
+              <div class="game-title">Win Go</div>
+              <div class="timer" id="gameTimer">00:60</div>
+            </div>
+
+            <div class="period-selector">
+              <button class="period-btn active" onclick="selectPeriod('30sec')">30 Sec</button>
+              <button class="period-btn" onclick="selectPeriod('1min')">1 Min</button>
+              <button class="period-btn" onclick="selectPeriod('3min')">3 Min</button>
+              <button class="period-btn" onclick="selectPeriod('5min')">5 Min</button>
+            </div>
+
+            <div class="color-selection">
+              <button class="color-btn green" onclick="selectColor('green')">Green</button>
+              <button class="color-btn violet" onclick="selectColor('violet')">Violet</button>
+              <button class="color-btn red" onclick="selectColor('red')">Red</button>
+            </div>
+
+            <div class="number-grid">
+              <button class="number-btn green" onclick="selectNumber(0)">0</button>
+              <button class="number-btn green" onclick="selectNumber(1)">1</button>
+              <button class="number-btn red" onclick="selectNumber(2)">2</button>
+              <button class="number-btn green" onclick="selectNumber(3)">3</button>
+              <button class="number-btn red" onclick="selectNumber(4)">4</button>
+              <button class="number-btn violet" onclick="selectNumber(5)">5</button>
+              <button class="number-btn red" onclick="selectNumber(6)">6</button>
+              <button class="number-btn green" onclick="selectNumber(7)">7</button>
+              <button class="number-btn red" onclick="selectNumber(8)">8</button>
+              <button class="number-btn green" onclick="selectNumber(9)">9</button>
+            </div>
+
+            <div class="size-selection">
+              <button class="size-btn" onclick="selectSize('small')">Small (0-4)</button>
+              <button class="size-btn" onclick="selectSize('big')">Big (5-9)</button>
+            </div>
+
+            <div class="bet-amount">
+              <input type="number" class="bet-input" id="betAmount" placeholder="Enter amount" value="10">
+              <button class="bet-btn" onclick="placeBet()">Bet</button>
+            </div>
+          </div>
+
+          <div class="history-container" style="margin-top: 20px;">
+            <h2 class="history-title">Game History</h2>
+            <div class="history-tabs">
+              <button class="history-tab active" onclick="switchHistoryTab('30sec')">30 Sec</button>
+              <button class="history-tab" onclick="switchHistoryTab('1min')">1 Min</button>
+              <button class="history-tab" onclick="switchHistoryTab('3min')">3 Min</button>
+              <button class="history-tab" onclick="switchHistoryTab('5min')">5 Min</button>
+            </div>
+            <div class="history-list" id="gameHistoryList">
+              <!-- History items will be added here dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="walletModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">Wallet</div>
+          <div class="modal-close" onclick="closeModal('walletModal')">&times;</div>
+        </div>
+        <div class="modal-body">
+          <div class="wallet-container">
+            <div class="wallet-balance">
+              <div class="balance-label">Total Balance</div>
+              <div class="balance-amount">BDT 0.00</div>
+            </div>
+
+            <div class="wallet-actions">
+              <button class="wallet-action-btn" onclick="showDeposit()">
+                <i class="fas fa-plus-circle"></i> Deposit
+              </button>
+              <button class="wallet-action-btn" onclick="showWithdraw()">
+                <i class="fas fa-minus-circle"></i> Withdraw
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label for="depositAmount">Amount (BDT)</label>
+              <input type="number" id="depositAmount" placeholder="Enter amount" value="100">
+            </div>
+
+            <div class="payment-methods">
+              <button class="payment-method active" onclick="selectPaymentMethod('bkash')">
+                <i class="fas fa-mobile-alt"></i>
+                <span>bKash</span>
+              </button>
+              <button class="payment-method" onclick="selectPaymentMethod('nagad')">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Nagad</span>
+              </button>
+            </div>
+
+            <div class="transaction-info">
+              <p>Send money to this number:</p>
+              <p><span id="depositNumber">01917771168</span></p>
+              <p>Transaction ID:</p>
+              <input type="text" class="form-group input" id="transactionId" placeholder="Enter transaction ID">
+            </div>
+
+            <button class="form-btn" onclick="submitDeposit()">Submit Deposit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="withdrawModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">Withdraw</div>
+          <div class="modal-close" onclick="closeModal('withdrawModal')">&times;</div>
+        </div>
+        <div class="modal-body">
+          <div class="withdraw-container">
+            <div class="account-list">
+              <div class="account-item">
+                <div class="account-info">
+                  <div class="account-type">bKash</div>
+                  <div class="account-number">01917771168</div>
+                </div>
+                <div class="account-actions">
+                  <button class="account-action-btn">Edit</button>
+                  <button class="account-action-btn">Delete</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="add-account-btn" onclick="showAddAccount()">
+              <i class="fas fa-plus"></i> Add Account
+            </button>
+
+            <div class="withdraw-form">
+              <div class="form-group">
+                <label for="withdrawAmount">Amount (BDT)</label>
+                <div class="withdraw-amount">
+                  <input type="number" class="amount-input" id="withdrawAmount" placeholder="Enter amount" value="100">
+                  <button class="amount-btn" onclick="setMaxWithdraw()">Max</button>
+                </div>
+              </div>
+
+              <div class="amount-options">
+                <button class="amount-option" onclick="setWithdrawAmount(100)">BDT 100</button>
+                <button class="amount-option" onclick="setWithdrawAmount(500)">BDT 500</button>
+                <button class="amount-option" onclick="setWithdrawAmount(1000)">BDT 1000</button>
+                <button class="amount-option" onclick="setWithdrawAmount(5000)">BDT 5000</button>
+              </div>
+
+              <button class="withdraw-submit" onclick="submitWithdraw()">Withdraw</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="addAccountModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">Add Account</div>
+          <div class="modal-close" onclick="closeModal('addAccountModal')">&times;</div>
+        </div>
+        <div class="modal-body">
+          <div class="withdraw-container">
+            <div class="form-group">
+              <label for="accountType">Account Type</label>
+              <select id="accountType" class="form-group input">
+                <option value="bkash">bKash</option>
+                <option value="nagad">Nagad</option>
+                <option value="rocket">Rocket</option>
+                <option value="bank">Bank Account</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="accountNumber">Account Number</label>
+              <input type="text" id="accountNumber" placeholder="Enter account number">
+            </div>
+
+            <div class="form-group">
+              <label for="accountName">Account Name</label>
+              <input type="text" id="accountName" placeholder="Enter account name">
+            </div>
+
+            <button class="form-btn" onclick="addAccount()">Add Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="inviteModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">Invite Friends</div>
+          <div class="modal-close" onclick="closeModal('inviteModal')">&times;</div>
+        </div>
+        <div class="modal-body">
+          <div class="invite-container">
+            <h3>Your Invite Code</h3>
+            <div class="invite-code">
+              <div class="invite-code-text" id="inviteCodeDisplay">123456</div>
+            </div>
+
+            <div class="invite-link">
+              <strong>Invite Link:</strong><br>
+              <span id="inviteLink">https://stlegendclub.com/register?code=123456</span>
+            </div>
+
+            <div class="invite-stats">
+              <div class="invite-stat">
+                <div class="invite-stat-value" id="inviteCount">0</div>
+                <div class="invite-stat-label">Total Invites</div>
+              </div>
+              <div class="invite-stat">
+                <div class="invite-stat-value" id="inviteEarnings">BDT 0</div>
+                <div class="invite-stat-label">Invite Earnings</div>
+              </div>
+            </div>
+
+            <div class="invite-actions">
+              <button class="invite-btn" onclick="copyInviteCode()">
+                <i class="fas fa-copy"></i> Copy Code
+              </button>
+              <button class="invite-btn" onclick="shareInviteLink()">
+                <i class="fas fa-share"></i> Share Link
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script>
+    // App State
+    let appState = {
+      isLoggedIn: false,
+      user: {
+        username: '',
+        uid: 0,
+        balance: 0,
+        avatar: '',
+        inviteCode: '',
+        inviteCount: 0,
+        inviteEarnings: 0
+      },
+      currentSection: 'home',
+      game: {
+        period: '30sec',
+        selectedColor: null,
+        selectedNumber: null,
+        selectedSize: null,
+        betAmount: 10,
+        timer: 60,
+        timerInterval: null,
+        history: {
+          '30sec': [],
+          '1min': [],
+          '3min': [],
+          '5min': []
+        }
+      },
+      paymentMethod: 'bkash',
+      depositNumber: '01917771168',
+      nextUid: 1
+    };
+    // Initialize app
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load user data from localStorage if available
+      const savedUser = localStorage.getItem('stlegend_user');
+      if (savedUser) {
+        appState.user = JSON.parse(savedUser);
+        appState.isLoggedIn = true;
+        showMainScreen();
+      }
+      // Generate initial game history
+      generateGameHistory();
+    });
+    // Login function
+    function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      if (!username || !password) {
+        showToast('Please enter username and password');
+        return;
+      }
+      // Check if user exists in localStorage
+      const users = JSON.parse(localStorage.getItem('stlegend_users') || '{}');
+      if (users[username] && users[username].password === password) {
+        // Login successful
+        appState.user = users[username];
+        appState.isLoggedIn = true;
+        localStorage.setItem('stlegend_user', JSON.stringify(appState.user));
+        showMainScreen();
+        showToast('Login successful');
+      } else {
+        showToast('Invalid username or password');
+      }
+    }
+    // Register function
+    function register() {
+      const username = document.getElementById('regUsername').value;
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const phoneNumber = document.getElementById('phoneNumber').value;
+      const inviteCode = document.getElementById('inviteCode').value;
+      if (!username || !password || !phoneNumber) {
+        showToast('Please fill all required fields');
+        return;
+      }
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match');
+        return;
+      }
+      // Get existing users
+      const users = JSON.parse(localStorage.getItem('stlegend_users') || '{}');
+      // Check if username already exists
+      if (users[username]) {
+        showToast('Username already exists');
+        return;
+      }
+      // Create new user
+      const uid = appState.nextUid++;
+      appState.nextUid = uid + 1;
+      // Generate invite code with random number
+      const randomNum = Math.floor(100000 + Math.random() * 900000);
+      const newInviteCode = randomNum.toString();
+      const newUser = {
+        username: username,
+        password: password,
+        uid: uid,
+        balance: 0,
+        avatar: username.charAt(0).toUpperCase(),
+        phoneNumber: phoneNumber,
+        inviteCode: newInviteCode,
+        inviteCount: 0,
+        inviteEarnings: 0
+      };
+      // Save user
+      users[username] = newUser;
+      localStorage.setItem('stlegend_users', JSON.stringify(users));
+      // Process invite code if provided
+      if (inviteCode) {
+        processInviteCode(inviteCode);
+      }
+      // Auto login
+      appState.user = newUser;
+      appState.isLoggedIn = true;
+      localStorage.setItem('stlegend_user', JSON.stringify(appState.user));
+      showMainScreen();
+      showToast('Registration successful');
+    }
+    // Process invite code
+    function processInviteCode(code) {
+      const users = JSON.parse(localStorage.getItem('stlegend_users') || '{}');
+      // Find user with this invite code
+      for (let username in users) {
+        if (users[username].inviteCode === code) {
+          // Give bonus to inviter
+          users[username].inviteCount++;
+          users[username].inviteEarnings += 50;
+          users[username].balance += 50;
+          // Save updated user
+          localStorage.setItem('stlegend_users', JSON.stringify(users));
+          break;
+        }
+      }
+    }
+    // Show login screen
+    function showLogin() {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('registerScreen').classList.add('hidden');
+    }
+    // Show register screen
+    function showRegister() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('registerScreen').classList.remove('hidden');
+    }
+    // Show main screen
+    function showMainScreen() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('registerScreen').classList.add('hidden');
+      document.getElementById('mainScreen').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      // Update UI with user data
+      document.getElementById('headerBalance').textContent = `BDT ${appState.user.balance.toFixed(2)}`;
+      // Update profile info
+      document.getElementById('profileAvatar').textContent = appState.user.avatar;
+      document.getElementById('profileUsername').textContent = appState.user.username;
+      document.getElementById('profileUid').textContent = appState.user.uid;
+      // Update invite info
+      document.getElementById('inviteCodeDisplay').textContent = appState.user.inviteCode;
+      document.getElementById('inviteLink').textContent = `https://stlegendclub.com/register?code=${appState.user.inviteCode}`;
+      document.getElementById('inviteCount').textContent = appState.user.inviteCount;
+      document.getElementById('inviteEarnings').textContent = `BDT ${appState.user.inviteEarnings}`;
+    }
+    // Switch bottom navigation
+    function switchBottomNav(section) {
+      // Update active nav
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.remove('active');
+      });
+      event.target.closest('.nav-item').classList.add('active');
+      appState.currentSection = section;
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(el => {
+        el.classList.remove('active');
+      });
+      // Show corresponding section
+      document.getElementById(`${section}Section`).classList.add('active');
+    }
+    // Game Lobby functions
+    function showGameLobby() {
+      document.getElementById('gameLobbyModal').classList.remove('hidden');
+    }
+
+    function showGame(period) {
+      closeModal('gameLobbyModal');
+      document.getElementById('gameModal').classList.remove('hidden');
+      // Set the period
+      appState.game.period = period;
+      // Update active period button
+      document.querySelectorAll('.period-btn').forEach(el => {
+        el.classList.remove('active');
+        if (el.textContent.toLowerCase().includes(period.replace('sec', ' Sec').replace('min', ' Min'))) {
+          el.classList.add('active');
+        }
+      });
+      // Reset timer based on period
+      if (period === '30sec') {
+        appState.game.timer = 30;
+      } else if (period === '1min') {
+        appState.game.timer = 60;
+      } else if (period === '3min') {
+        appState.game.timer = 180;
+      } else if (period === '5min') {
+        appState.game.timer = 300;
+      }
+      // Start game timer
+      startGameTimer();
+    }
+    // Game functions
+    function selectPeriod(period) {
+      // Update active period
+      document.querySelectorAll('.period-btn').forEach(el => {
+        el.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      appState.game.period = period;
+      // Reset timer based on period
+      if (period === '30sec') {
+        appState.game.timer = 30;
+      } else if (period === '1min') {
+        appState.game.timer = 60;
+      } else if (period === '3min') {
+        appState.game.timer = 180;
+      } else if (period === '5min') {
+        appState.game.timer = 300;
+      }
+      // Update history tab
+      switchHistoryTab(period);
+    }
+
+    function selectColor(color) {
+      // Update selected color
+      document.querySelectorAll('.color-btn').forEach(el => {
+        el.classList.remove('selected');
+      });
+      event.target.classList.add('selected');
+      appState.game.selectedColor = color;
+    }
+
+    function selectNumber(number) {
+      // Update selected number
+      document.querySelectorAll('.number-btn').forEach(el => {
+        el.classList.remove('selected');
+      });
+      event.target.classList.add('selected');
+      appState.game.selectedNumber = number;
+    }
+
+    function selectSize(size) {
+      // Update selected size
+      document.querySelectorAll('.size-btn').forEach(el => {
+        el.classList.remove('selected');
+      });
+      event.target.classList.add('selected');
+      appState.game.selectedSize = size;
+    }
+
+    function placeBet() {
+      const betAmount = parseFloat(document.getElementById('betAmount').value);
+      if (isNaN(betAmount) || betAmount <= 0) {
+        showToast('Please enter a valid bet amount');
+        return;
+      }
+      if (betAmount > appState.user.balance) {
+        showToast('Insufficient balance');
+        return;
+      }
+      if (!appState.game.selectedColor && !appState.game.selectedNumber && !appState.game.selectedSize) {
+        showToast('Please select a color, number, or size');
+        return;
+      }
+      // Place bet (in a real app, this would send to server)
+      showToast(`Bet placed: BDT ${betAmount.toFixed(2)}`);
+      // Update balance (in a real app, this would be handled by server)
+      appState.user.balance -= betAmount;
+      localStorage.setItem('stlegend_user', JSON.stringify(appState.user));
+      document.getElementById('headerBalance').textContent = `BDT ${appState.user.balance.toFixed(2)}`;
+    }
+
+    function startGameTimer() {
+      // Clear existing timer
+      if (appState.game.timerInterval) {
+        clearInterval(appState.game.timerInterval);
+      }
+      // Update timer display
+      updateTimerDisplay();
+      // Start timer
+      appState.game.timerInterval = setInterval(() => {
+        appState.game.timer--;
+        updateTimerDisplay();
+        if (appState.game.timer <= 0) {
+          // Timer reached 0, generate result
+          generateGameResult();
+          // Reset timer
+          if (appState.game.period === '30sec') {
+            appState.game.timer = 30;
+          } else if (appState.game.period === '1min') {
+            appState.game.timer = 60;
+          } else if (appState.game.period === '3min') {
+            appState.game.timer = 180;
+          } else if (appState.game.period === '5min') {
+            appState.game.timer = 300;
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(appState.game.timer / 60);
+      const seconds = appState.game.timer % 60;
+      const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      const timerElement = document.getElementById('gameTimer');
+      if (timerElement) {
+        timerElement.textContent = display;
+      }
+    }
+
+    function generateGameResult() {
+      // Generate random number 0-9
+      const resultNumber = Math.floor(Math.random() * 10);
+      // Determine color
+      let resultColor;
+      if (resultNumber === 0) {
+        resultColor = 'violet';
+      } else if (resultNumber % 2 === 1) {
+        resultColor = 'green';
+      } else {
+        resultColor = 'red';
+      }
+      // Determine size
+      const resultSize = resultNumber <= 4 ? 'small' : 'big';
+      // Generate period ID
+      const periodId = Date.now().toString().slice(-8);
+      // Add to history
+      const historyItem = {
+        period: periodId,
+        number: resultNumber,
+        color: resultColor,
+        size: resultSize
+      };
+      appState.game.history[appState.game.period].unshift(historyItem);
+      // Keep only last 20 items
+      if (appState.game.history[appState.game.period].length > 20) {
+        appState.game.history[appState.game.period].pop();
+      }
+      // Update history display
+      updateGameHistory();
+      // Show result
+      showToast(`Result: ${resultNumber} (${resultColor}, ${resultSize})`);
+    }
+
+    function generateGameHistory() {
+      // Generate some initial history for all periods
+      const periods = ['30sec', '1min', '3min', '5min'];
+      periods.forEach(period => {
+        for (let i = 0; i < 10; i++) {
+          const resultNumber = Math.floor(Math.random() * 10);
+          let resultColor;
+          if (resultNumber === 0) {
+            resultColor = 'violet';
+          } else if (resultNumber % 2 === 1) {
+            resultColor = 'green';
+          } else {
+            resultColor = 'red';
+          }
+          const resultSize = resultNumber <= 4 ? 'small' : 'big';
+          const periodId = (Date.now() - i * 60000).toString().slice(-8);
+          appState.game.history[period].push({
+            period: periodId,
+            number: resultNumber,
+            color: resultColor,
+            size: resultSize
+          });
+        }
+      });
+      // Update history display
+      updateGameHistory();
+    }
+
+    function updateGameHistory() {
+      const historyList = document.getElementById('gameHistoryList');
+      if (!historyList) return;
+      historyList.innerHTML = '';
+      const history = appState.game.history[appState.game.period];
+      history.forEach(item => {
+        const record = document.createElement('div');
+        record.className = 'history-record';
+        record.innerHTML = `
+                    <div class="record-period">${item.period}</div>
+                    <div class="record-result">
+                        <div class="record-number ${item.color}">${item.number}</div>
+                        <div class="record-size ${item.size}">${item.size.toUpperCase()}</div>
+                    </div>
+                `;
+        historyList.appendChild(record);
+      });
+    }
+
+    function switchHistoryTab(period) {
+      // Update active tab
+      document.querySelectorAll('.history-tab').forEach(el => {
+        el.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      // Update history display
+      updateGameHistory();
+    }
+    // Modal functions
+    function showWallet() {
+      document.getElementById('walletModal').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+    // Invite functions
+    function copyInviteCode() {
+      const inviteCode = appState.user.inviteCode;
+      navigator.clipboard.writeText(inviteCode).then(() => {
+        showToast('Invite code copied to clipboard');
+      });
+    }
+
+    function shareInviteLink() {
+      const inviteLink = `https://stlegendclub.com/register?code=${appState.user.inviteCode}`;
+      if (navigator.share) {
+        navigator.share({
+          title: 'Join ST LEGEND CLUB',
+          text: 'Use my invite code to get bonuses!',
+          url: inviteLink
+        });
+      } else {
+        navigator.clipboard.writeText(inviteLink).then(() => {
+          showToast('Invite link copied to clipboard');
+        });
+      }
+    }
+    // Deposit functions
+    function selectPaymentMethod(method) {
+      // Update active payment method
+      document.querySelectorAll('.payment-method').forEach(el => {
+        el.classList.remove('active');
+      });
+      event.target.closest('.payment-method').classList.add('active');
+      appState.paymentMethod = method;
+      // Update deposit number based on method
+      if (method === 'bkash') {
+        appState.depositNumber = '01917771168';
+      } else if (method === 'nagad') {
+        appState.depositNumber = '01917771168';
+      }
+      document.getElementById('depositNumber').textContent = appState.depositNumber;
+    }
+
+    function submitDeposit() {
+      const amount = parseFloat(document.getElementById('depositAmount').value);
+      const transactionId = document.getElementById('transactionId').value;
+      if (isNaN(amount) || amount <= 0) {
+        showToast('Please enter a valid amount');
+        return;
+      }
+      if (!transactionId) {
+        showToast('Please enter transaction ID');
+        return;
+      }
+      // Demo mode - don't add any money
+      showToast(`Deposit request of BDT ${amount.toFixed(2)} submitted. Waiting for confirmation.`);
+      closeModal('walletModal');
+      // Clear form
+      document.getElementById('depositAmount').value = '100';
+      document.getElementById('transactionId').value = '';
+    }
+    // Withdraw functions
+    function showWithdraw() {
+      document.getElementById('withdrawModal').classList.remove('hidden');
+    }
+
+    function showAddAccount() {
+      document.getElementById('addAccountModal').classList.remove('hidden');
+    }
+
+    function setMaxWithdraw() {
+      document.getElementById('withdrawAmount').value = appState.user.balance;
+    }
+
+    function setWithdrawAmount(amount) {
+      document.getElementById('withdrawAmount').value = amount;
+    }
+
+    function submitWithdraw() {
+      const amount = parseFloat(document.getElementById('withdrawAmount').value);
+      if (isNaN(amount) || amount <= 0) {
+        showToast('Please enter a valid amount');
+        return;
+      }
+      if (amount > appState.user.balance) {
+        showToast('Insufficient balance');
+        return;
+      }
+      // In a real app, this would process the withdrawal
+      // For demo purposes, we'll just subtract the amount from the balance
+      appState.user.balance -= amount;
+      localStorage.setItem('stlegend_user', JSON.stringify(appState.user));
+      document.getElementById('headerBalance').textContent = `BDT ${appState.user.balance.toFixed(2)}`;
+      showToast(`Withdrawal of BDT ${amount.toFixed(2)} successful`);
+      closeModal('withdrawModal');
+    }
+
+    function addAccount() {
+      const accountType = document.getElementById('accountType').value;
+      const accountNumber = document.getElementById('accountNumber').value;
+      const accountName = document.getElementById('accountName').value;
+      if (!accountNumber || !accountName) {
+        showToast('Please fill all fields');
+        return;
+      }
+      // In a real app, this would save the account information
+      showToast('Account added successfully');
+      closeModal('addAccountModal');
+    }
+    // Other functions
+    function showInvite() {
+      document.getElementById('inviteModal').classList.remove('hidden');
+    }
+
+    function showVIP() {
+      showToast('VIP section coming soon');
+    }
+
+    function showGifts() {
+      showToast('Gifts section coming soon');
+    }
+
+    function showGameStatistics() {
+      showToast('Game statistics coming soon');
+    }
+
+    function showNotifications() {
+      showToast('Notifications coming soon');
+    }
+
+    function showLanguage() {
+      showToast('Language settings coming soon');
+    }
+
+    function showCustomerService() {
+      window.open('http://t.me/stlegendowner10', '_blank');
+    }
+    // Logout function
+    function logout() {
+      appState.isLoggedIn = false;
+      appState.user = {
+        username: '',
+        uid: 0,
+        balance: 0,
+        avatar: '',
+        inviteCode: '',
+        inviteCount: 0,
+        inviteEarnings: 0
+      };
+      localStorage.removeItem('stlegend_user');
+      document.getElementById('mainScreen').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      showToast('Logged out successfully');
+    }
+    // Toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
